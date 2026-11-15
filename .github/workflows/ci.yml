@@ -15,9 +15,12 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Image figée en ubuntu-24.04, pas ubuntu-latest : sur ubuntu-26.04, setup-ruby
+# ne fournit que le dernier correctif de chaque série (3.3.13), et le Ruby
+# 3.3.7 de .ruby-version y est introuvable. À revoir lors d'une montée de Ruby.
 jobs:
   scan_ruby:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout code
@@ -41,7 +44,7 @@ jobs:
         run: bin/brakeman --no-pager --ensure-ignore-notes
 
   scan_js:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout code
@@ -57,7 +60,7 @@ jobs:
         run: bin/importmap audit
 
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
@@ -72,7 +75,7 @@ jobs:
         run: bin/rubocop -f github
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     # Le runner GitHub embarque PostgreSQL mais ne le démarre pas : sans ce
     # service, db:test:prepare échoue avant le premier exemple.
