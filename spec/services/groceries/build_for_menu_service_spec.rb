@@ -303,4 +303,49 @@ RSpec.describe Groceries::BuildForMenuService do
                                              usual_quantity_base: nil)
     end
   end
+
+  # Une recette corrigée se voit sur les listes des menus actifs qui la servent.
+  describe ".call_for_recipe" do
+    let(:recipe) do
+      build(:recipe, default_servings: 1).tap do |built|
+        built.preparations.build(ingredient: ingredient, quantity_base: 100)
+        built.save!
+      end
+    end
+
+    # Un menu qui sert la recette, sa liste déjà générée à l'ancienne quantité.
+    def menu_serving(recipe, status:, user: create(:user))
+      menu = create(:menu, user: user, status: status)
+      create(:menu_recipe, menu: menu, recipe: recipe, number_of_people: 1)
+      existing_generated(menu, ingredient, quantity: 1000, checked: false)
+    end
+
+    it "recalcule la liste de chaque menu actif qui sert la recette, quel qu'en soit le foyer" do
+      lines = [ menu_serving(recipe, status: :active), menu_serving(recipe, status: :active) ]
+
+      described_class.call_for_recipe(recipe)
+
+      expect(lines.map { |line| line.reload.quantity_base }).to eq([ 100, 100 ])
+    end
+
+    # Sa liste ne reflétera le menu retouché qu'à la revalidation (R3.2bis)
+    it "laisse la liste d'un menu en cours de retouche" do
+      line = menu_serving(recipe, status: :draft)
+
+      described_class.call_for_recipe(recipe)
+
+      expect(line.reload.quantity_base).to eq(1000)
+    end
+
+    it "laisse les menus qui ne servent pas la recette" do
+      other = build(:recipe, default_servings: 1)
+      other.preparations.build(ingredient: ingredient, quantity_base: 50)
+      other.save!
+      line = menu_serving(other, status: :active)
+
+      described_class.call_for_recipe(recipe)
+
+      expect(line.reload.quantity_base).to eq(1000)
+    end
+  end
 end

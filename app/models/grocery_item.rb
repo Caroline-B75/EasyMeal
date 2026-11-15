@@ -130,21 +130,6 @@ class GroceryItem < ApplicationRecord
     self.previous_quantity_base = nil if checked? && will_save_change_to_checked?
   end
 
-  # Formate une quantité en unité de base pour un affichage humain (virgule FR, unités).
-  # Partagé par quantity_display et previous_quantity_display (DRY).
-  #
-  # Ce qui s'achète à la pièce se dit d'abord en pièces — c'est ainsi qu'on
-  # remplit un caddie —, la mesure suivant entre parenthèses ou après un
-  # « pour » selon qu'elle tombe juste (cf. PieceUnit). Tout le reste se pèse,
-  # comme avant.
-  #
-  # @param value [Numeric, nil] quantité en unité de base
-  # @return [String] Ex: "3 kg", "2 pièces (600 g)", "1 brique pour 3 ml", "6"
-  def format_quantity(value)
-    piece_unit&.sentence_for(value) ||
-      Quantities::HumanizeService.call(quantity: value, unit_group: unit_group)[:display]
-  end
-
   # Une part ajoutée à la main n'existe que positive, et jamais au-delà du total
   # (cf. shift_quantity_change_to_added_parts).
   # @param value [Numeric]
@@ -167,6 +152,23 @@ class GroceryItem < ApplicationRecord
   public
 
   # === Méthodes d'instance ===
+
+  # Formate une quantité en unité de base de cette ligne pour un affichage
+  # humain (virgule FR, unités). Partagé par toutes les quantités qu'affiche la
+  # ligne — la sienne, l'ancienne, ses parts, et la part de chaque recette dans
+  # le détail de sa provenance (DRY).
+  #
+  # Ce qui s'achète à la pièce se dit d'abord en pièces — c'est ainsi qu'on
+  # remplit un caddie —, la mesure suivant entre parenthèses ou après un
+  # « pour » selon qu'elle tombe juste (cf. PieceUnit). Tout le reste se pèse,
+  # comme avant.
+  #
+  # @param value [Numeric, nil] quantité en unité de base
+  # @return [String] Ex: "3 kg", "2 pièces (600 g)", "1 brique pour 3 ml", "6"
+  def format_quantity(value)
+    piece_unit&.sentence_for(value) ||
+      Quantities::HumanizeService.call(quantity: value, unit_group: unit_group)[:display]
+  end
 
   # Quantité humanisée pour l'affichage (ne pas stocker, toujours calculé)
   # @return [String] Ex: "3 kg", "1 càs 2 càc", "6"

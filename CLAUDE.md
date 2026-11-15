@@ -114,7 +114,8 @@ comprise dans `quantity_base`. Un article déjà dans la liste n'y prend jamais 
 seconde ligne : sa quantité s'additionne. Sur une ligne **du menu**, un ajout par
 « Ajouter un article » forme la **part ajoutée en plus**,
 `grocery_items.extra_quantity_base`, comprise elle aussi dans `quantity_base` et
-jamais affichée (une ligne `:manual` n'en porte pas) :
+jamais affichée sur la ligne — seul le détail de sa provenance la montre (une
+ligne `:manual` n'en porte pas) :
 
 - la réconciliation du menu (`Groceries::BuildForMenuService`) recalcule la part
   du menu et **conserve toujours** la part habituelle et la part ajoutée en plus
@@ -125,6 +126,20 @@ jamais affichée (une ligne `:manual` n'en porte pas) :
   change aussi la quantité) ;
 - une hausse sur une ligne cochée passe par `GroceryItem#reconcile_quantity`
   (décoche + badge), pour le menu comme pour les habituels.
+
+**D'où vient un article** : le nom d'une ligne générée déplie les recettes qui la
+demandent, avec leur part (`grocery-sources`, appris une fois par le bandeau
+`grocery-sources-tip`). Rien n'est stocké :
+
+- le calcul « repas × préparation × personnes » n'existe que dans
+  `Groceries::MenuShares` — `BuildForMenuService` en additionne les parts, le
+  volet les détaille par recette (`GroceryItemsHelper#grocery_item_sources`) ;
+  ne jamais le réécrire ailleurs ;
+- pas de détail sur un menu en cours de retouche : ses repas sont déjà ceux du
+  brouillon, que la liste ne reflète qu'à la revalidation ;
+- une recette enregistrée recalcule la liste des menus **actifs** qui la servent
+  (`BuildForMenuService.call_for_recipe`, appelé par `RecipesController#update`,
+  jamais en callback).
 
 Les rayons sont **une seule table**, `Ingredient::CATEGORIES`, partagée par
 `Ingredient`, `GroceryItem` et `UsualGroceryItem` ; « est-ce le même article ? »

@@ -28,6 +28,50 @@ module GroceryItemsHelper
     @shared_grocery_lists[menu.household_id] = menu.household.shared?
   end
 
+  # === D'où vient un article ===
+
+  # Les recettes d'où vient un article, pour le détail qui se déplie sous son
+  # nom. Seule une ligne générée en a : un ajout à la main ne vient d'aucune
+  # recette. Et seulement sur un menu actif : un menu en cours de retouche
+  # porte déjà les repas du brouillon, que sa liste ne reflétera qu'à la
+  # revalidation — le détail ne tomberait pas juste.
+  #
+  # Les parts du menu sont calculées une fois par requête (deux requêtes SQL),
+  # quel que soit le nombre de lignes affichées.
+  # @param menu [Menu]
+  # @param item [GroceryItem]
+  # @return [Array<Groceries::MenuShares::RecipeSource>] vide s'il n'y a rien à détailler
+  def grocery_item_sources(menu, item)
+    return [] unless item.source_generated? && menu.status_active?
+
+    @grocery_menu_shares ||= {}
+    @grocery_menu_shares[menu.id] ||= Groceries::MenuShares.new(menu)
+    @grocery_menu_shares[menu.id].recipe_sources(item.ingredient_id)
+  end
+
+  # Quand et pour combien une recette sert l'article : « Mar · Dîner · 4 pers. »
+  # pour un repas, « 7 petits-déjs · 1 pers. » pour une recette qui revient. Le
+  # jour n'est dit que d'un repas seul — sept jours ne tiendraient pas sur la
+  # ligne —, et le nombre de personnes seulement s'il est le même partout.
+  # @param source [Groceries::MenuShares::RecipeSource]
+  # @return [String]
+  def grocery_source_meta(source)
+    meals = source.menu_recipes
+    people = meals.map(&:number_of_people).uniq
+    parts = meals.one? ? grocery_single_meal_meta(meals.first) : [ grocery_meals_count_meta(meals) ]
+    parts << "#{people.first} pers." if people.one?
+    parts.compact.join(" · ")
+  end
+
+  # Les parts détaillées retombent-elles sur la quantité de la ligne ? Non
+  # quand la quantité a été corrigée à la main sur la part du menu : le détail
+  # le dit, plutôt que d'afficher un compte qui ne tombe pas juste.
+  # @param item [GroceryItem]
+  # @param sources [Array<Groceries::MenuShares::RecipeSource>]
+  def grocery_sources_balanced?(item, sources)
+    sources.sum(0.0, &:quantity_base).to_d.round(3) + item.kept_quantity_base == item.quantity_base
+  end
+
   # Compteur « achetés / total » d'un rayon : même replié, le rayon dit s'il y
   # reste quelque chose à acheter. Tout acheté, il perd sa pastille blanche et
   # prend une coche (CSS). Le contrôleur grocery-progress le recompte sur la
@@ -144,5 +188,26 @@ module GroceryItemsHelper
         tag.span(text, class: [ "grocery-section-claim-label", inactive ])
       end)
     end
+  end
+
+  private
+
+  # Un repas seul : son jour s'il en a un, et son moment.
+  # @param meal [MenuRecipe]
+  # @return [Array<String, nil>]
+  def grocery_single_meal_meta(meal)
+    day = I18n.t("date.short_day_names")[meal.day_of_week] if meal.day_of_week
+    [ day, MealTypes.label(meal.display_meal_type) ]
+  end
+
+  # Plusieurs repas d'une même recette : « 7 petits-déjs » s'ils partagent le
+  # même moment, « 3 repas » sinon.
+  # @param meals [Array<MenuRecipe>]
+  # @return [String]
+  def grocery_meals_count_meta(meals)
+    meal_types = meals.map(&:display_meal_type).uniq
+    return "#{meals.size} repas" unless meal_types.one?
+
+    "#{meals.size} #{MealTypes.short_label(meal_types.first, meals.size)}"
   end
 end

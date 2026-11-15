@@ -323,6 +323,161 @@
   color: var(--color-ink-3);
 }
 
+/* ── D'où vient un article ──────────────────────────────── */
+/* Le nom d'un article venu de recettes est un bouton : il déplie le volet de
+   ses recettes. Il garde l'allure exacte du nom — la ligne ne change pas —, et
+   ne se souligne qu'au survol d'une souris (sur l'écran tactile, c'est le
+   bandeau en tête de liste qui apprend le geste). */
+.grocery-item-name--sources {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .grocery-item-name--sources:not(.grocery-item-name--checked):hover {
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Le volet passe sous toute la ligne. Sur mobile, la ligne passe déjà à la
+   ligne (cf. Responsive) ; ailleurs, seulement celle qui porte un volet. */
+.grocery-item[data-controller~="grocery-sources"] {
+  flex-wrap: wrap;
+}
+
+.grocery-sources {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.125rem;
+  padding-top: 0.375rem;
+  border-top: 1px dashed var(--color-border);
+}
+
+.grocery-sources-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Une recette : son nom (lien vers la fiche) et sa part sur la première
+   ligne, quand et pour combien dessous. */
+.grocery-source {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.125rem 0.75rem;
+  padding: 0.375rem 0;
+}
+
+.grocery-source + .grocery-source {
+  border-top: var(--border-width) solid var(--color-border-light);
+}
+
+.grocery-source-recipe,
+.grocery-source-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  font-size: var(--font-size-sm);
+}
+
+.grocery-source-recipe {
+  color: var(--color-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 3px;
+}
+
+.grocery-source-recipe:hover {
+  text-decoration-color: var(--color-ink);
+}
+
+.grocery-source-recipe .svg-icon {
+  color: var(--color-ink-3);
+}
+
+.grocery-source-label {
+  color: var(--color-ink-2);
+}
+
+.grocery-source-qty {
+  font-size: var(--font-size-sm);
+  color: var(--color-ink-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.grocery-source-meta {
+  font-size: var(--font-size-xs);
+  color: var(--color-ink-3);
+}
+
+/* Le total : celui de la ligne, que les parts ci-dessus retrouvent. */
+.grocery-sources-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0.125rem 0 0;
+  padding-top: 0.375rem;
+  border-top: var(--border-width) solid var(--color-border);
+  font-size: var(--font-size-xs);
+  color: var(--color-ink-3);
+}
+
+.grocery-sources-total .grocery-source-qty {
+  font-size: var(--font-size-xs);
+  color: var(--color-ink-3);
+}
+
+/* Bandeau qui apprend le geste, en tête de liste : le bleu d'information —
+   une aide, ni une alerte ni une invitation à acheter. */
+.grocery-sources-tip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.625rem;
+  background: var(--color-info-light);
+  border: var(--border-width) solid var(--color-info-border);
+  border-radius: var(--radius-button);
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+  color: var(--color-info-text);
+}
+
+.grocery-sources-tip .svg-icon {
+  flex-shrink: 0;
+}
+
+.grocery-sources-tip-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* « Compris » au bleu du bandeau : le gris de .btn-text-sm s'y lisait mal. */
+.grocery-sources-tip .btn-text-sm {
+  flex-shrink: 0;
+  color: inherit;
+  font-weight: 600;
+}
+
+/* Volet replié, bandeau déjà fermé : leur display: flex l'emporterait sur le
+   display: none que le navigateur applique à [hidden]. */
+.grocery-sources[hidden],
+.grocery-sources-tip[hidden] {
+  display: none;
+}
+
 /* ── Quantité éditable ──────────────────────────────────── */
 .grocery-item-qty-wrapper {
   display: flex;
@@ -607,6 +762,13 @@
   display: block;
 }
 
+/* Le volet des recettes aussi : en Répartir, toucher une ligne ne fait que
+   prendre ou laisser — le nom n'y déplie plus rien. */
+[data-grocery-view-mode-value="repartir"] .grocery-item-name--sources {
+  pointer-events: none;
+}
+
+[data-grocery-view-mode-value="repartir"] .grocery-sources,
 [data-grocery-view-mode-value="repartir"] .grocery-item-check,
 [data-grocery-view-mode-value="repartir"] .grocery-remove-form,
 [data-grocery-view-mode-value="repartir"] .grocery-filter-toggle,
@@ -870,6 +1032,7 @@
 @media (min-width: 768px) {
   .grocery-menu-alert,
   .usual-reminder,
+  .grocery-sources-tip,
   #grocery_list,
   .grocery-add-manual {
     max-width: 60%;

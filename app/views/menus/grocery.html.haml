@@ -40,6 +40,22 @@
     - if @menu.usual_groceries_pending?
       = render "usual_grocery_additions/reminder", menu: @menu
 
+    -# ── D'où vient un article ────────────────────────────────
+    -# Les lignes ne disent rien de leur provenance : ce bandeau apprend le
+    -# geste. Rendu masqué, il ne s'affiche que s'il n'a pas encore été fermé
+    -# d'un « Compris » sur cet appareil (cf. grocery_sources_tip_controller).
+    -# Pas de lignes de recettes, pas de bandeau (cf.
+    -# GroceryItemsHelper#grocery_item_sources).
+    - if @menu.status_active? && @grocery_items.any?(&:source_generated?)
+      %p.grocery-sources-tip{ hidden: true,
+                              data: { controller: "grocery-sources-tip", morph_keep: "hidden" } }
+        = svg_icon("info", size: 14)
+        %span.grocery-sources-tip-text
+          Clique sur le nom d'un article pour voir dans quelle(s) recette(s) il est utilisé.
+        -# Lien-bouton discret, comme « Tout fermer » : une aide se ferme sans
+        -# peser plus lourd que ce qu'elle explique.
+        %button.btn-text-sm{ type: "button", data: { action: "grocery-sources-tip#dismiss" } } Compris
+
     -# ── Liste groupée par rayon ──────────────────────────────
     = render "grocery_list", menu: @menu, grocery_items: @grocery_items
 

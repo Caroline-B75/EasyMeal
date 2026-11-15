@@ -94,6 +94,10 @@ class RecipesController < ApplicationController
     attrs = publishing ? recipe_params.merge(status: :published) : recipe_params
 
     if save_recipe(recipe) { recipe.update(attrs) }
+      # Une recette corrigée se voit aussitôt sur les listes de courses des
+      # menus actifs qui la servent (rien ne bouge si elle n'a pas changé).
+      Groceries::BuildForMenuService.call_for_recipe(recipe)
+
       if publishing
         redirect_to recipe, notice: "Recette publiée et visible dans le catalogue !"
       else

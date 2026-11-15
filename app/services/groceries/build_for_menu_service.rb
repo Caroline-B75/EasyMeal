@@ -42,6 +42,26 @@ module Groceries
       new(menu: menu).call
     end
 
+    # Recalcule la liste de chaque menu actif qui sert cette recette, quel qu'en
+    # soit le foyer : une recette corrigée (un ingrédient, une quantité, ses
+    # portions) doit se voir sur les listes où elle compte. Le service étant
+    # idempotent, une recette enregistrée sans changement ne modifie aucune
+    # ligne — et ne diffuse donc rien.
+    #
+    # Un brouillon n'est pas recalculé : sa liste ne reflète le menu retouché
+    # qu'à la revalidation (R3.2bis), qui la reconstruira de toute façon.
+    #
+    # Appelé explicitement par RecipesController#update, jamais en callback :
+    # un import ou une tâche de maintenance ne doit pas relancer les listes à
+    # l'insu de qui le lance.
+    # @param recipe [Recipe]
+    # @return [void]
+    def self.call_for_recipe(recipe)
+      Menu.status_active.where(id: recipe.menu_recipes.select(:menu_id)).find_each do |menu|
+        call(menu: menu)
+      end
+    end
+
     def initialize(menu:)
       @menu = menu
     end
@@ -103,29 +123,13 @@ module Groceries
       item.save!
     end
 
-    # Agrège les quantités par ingrédient sur tous les repas du menu.
+    # Agrège les quantités par ingrédient sur tous les repas du menu : la somme
+    # des parts que chaque repas en demande (cf. Groceries::MenuShares, que la
+    # liste de courses lit aussi pour dire d'où vient chaque article).
     # @return [Hash<Integer, Hash>] { ingredient_id => { ingredient:, quantity_base: } }
     def aggregate_ingredients
-      aggregated = Hash.new { |h, k| h[k] = { ingredient: nil, quantity_base: 0.0 } }
-
-      # Préchargement pour éviter N+1 queries
-      @menu.menu_recipes
-           .includes(recipe: { preparations: :ingredient })
-           .each do |menu_recipe|
-        accumulate_menu_recipe(menu_recipe, aggregated)
-      end
-
-      aggregated
-    end
-
-    # Ajoute la contribution d'un repas à l'agrégation.
-    def accumulate_menu_recipe(menu_recipe, aggregated)
-      factor = menu_recipe.scale_factor
-
-      menu_recipe.recipe.preparations.each do |preparation|
-        ingredient = preparation.ingredient
-        aggregated[ingredient.id][:ingredient]    = ingredient
-        aggregated[ingredient.id][:quantity_base] += (preparation.quantity_base * factor)
+      MenuShares.new(@menu).by_ingredient.transform_values do |shares|
+        { ingredient: shares.first.ingredient, quantity_base: shares.sum(0.0, &:quantity_base) }
       end
     end
 

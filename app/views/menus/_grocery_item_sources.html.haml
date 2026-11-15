@@ -1,0 +1,36 @@
+-# D'où vient un article de la liste de courses : les recettes du menu qui le
+-# demandent, chacune avec sa part, puis ce que la ligne doit aux ajouts à la
+-# main. Le total est celui de la ligne : on y voit d'un coup d'œil quelle
+-# recette gonfle une quantité surprenante.
+-#
+-# Rendu replié dans la page, et déplié sans appel au serveur (grocery-sources) :
+-# il reste consultable hors ligne, en magasin.
+-#
+-# item       : GroceryItem (ligne générée)
+-# sources    : Array<Groceries::MenuShares::RecipeSource>, non vide
+-# sources_id : identifiant du volet, cible de l'aria-controls du nom
+.grocery-sources{ id: sources_id, hidden: true,
+                  data: { "grocery-sources-target": "panel", morph_keep: "hidden" } }
+  %ul.grocery-sources-list
+    - sources.each do |source|
+      %li.grocery-source
+        -# La fiche, pour tous : on vient le plus souvent vérifier ; un admin y
+        -# trouve son bouton « Modifier ». _top : la ligne vit dans un turbo-frame.
+        = link_to recipe_path(source.recipe), class: "grocery-source-recipe", data: { turbo_frame: "_top" } do
+          = svg_icon("book-open", size: 12)
+          %span= source.recipe.name
+        %span.grocery-source-qty= item.format_quantity(source.quantity_base.to_d.round(3))
+        %span.grocery-source-meta= grocery_source_meta(source)
+    - if item.usual_quantity_base
+      %li.grocery-source
+        %span.grocery-source-label
+          = svg_icon("rotate-ccw", size: 12, css_class: "usual-sign")
+          Tes habituelles
+        %span.grocery-source-qty= item.usual_quantity_display
+    - if item.extra_quantity_base
+      %li.grocery-source
+        %span.grocery-source-label Ajouté à la main
+        %span.grocery-source-qty= item.format_quantity(item.extra_quantity_base)
+  %p.grocery-sources-total
+    %span= grocery_sources_balanced?(item, sources) ? "Total sur la liste" : "Total sur la liste, corrigé à la main"
+    %span.grocery-source-qty= grocery_quantity(item)
