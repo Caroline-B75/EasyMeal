@@ -61,6 +61,7 @@ fruits_legumes:
   - { name: "Oignon", unit: count, weight: 110, piece: "pièce", season: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], aliases: ["oignons", "oignon jaune", "oignon blanc", "oignons blancs", "oignon doux"] }
   - { name: "Oignon rouge", unit: count, weight: 110, piece: "pièce", season: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], aliases: ["oignons rouges"] }
   - { name: "Oignon nouveau", unit: count, weight: 30, piece: "pièce", season: [3, 4, 5, 6], aliases: ["oignons nouveaux", "oignon frais", "cébette", "ciboule", "oignon vert", "oignons verts", "oignon fane"] }
+  - { name: "Oignons grelots", unit: mass, weight: 15, aliases: ["oignon grelot", "petits oignons blancs"] }
   - { name: "Échalote", unit: count, weight: 25, piece: "pièce", season: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], aliases: ["échalotes"] }
   - { name: "Gousse d'ail", unit: count, weight: 5, season: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], aliases: ["ail", "gousses d'ail", "ail émincé"] }
   - { name: "Tête d'ail", unit: count, weight: 50, season: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], aliases: ["têtes d'ail", "ail en tête"] }
@@ -82,10 +83,12 @@ fruits_legumes:
   - { name: "Chou kale", unit: mass, season: [1, 2, 3, 10, 11, 12], aliases: ["kale", "chou frisé kale"] }
   - { name: "Haricots verts", unit: mass, season: [6, 7, 8, 9], aliases: ["haricot vert"] }
   - { name: "Haricot beurre", unit: mass, season: [6, 7, 8, 9], aliases: ["haricots beurre"] }
+  - { name: "Haricots plats", unit: mass, season: [6, 7, 8, 9], aliases: ["haricots coco plats", "haricot plat", "haricots d'espagne"] }
   - { name: "Petits pois", unit: mass, season: [4, 5, 6], aliases: ["petit pois", "pois"] }
   - { name: "Fève", unit: mass, season: [4, 5, 6], aliases: ["fèves"] }
   - { name: "Pois gourmands", unit: mass, season: [5, 6, 7], aliases: ["pois gourmand", "pois mange-tout", "mange-tout"] }
   - { name: "Brocoli", unit: mass, weight: 500, piece: "pièce", season: [1, 2, 3, 9, 10, 11, 12], aliases: ["brocolis"] }
+  - { name: "Brocoli chinois", unit: mass, season: [1, 2, 3, 9, 10, 11, 12], aliases: ["kai-lan", "gai lan", "brocolis chinois"] }
   - { name: "Chou-fleur", unit: mass, weight: 800, piece: "pièce", season: [1, 2, 3, 9, 10, 11, 12], aliases: ["choux-fleurs"] }
   - { name: "Chou vert", unit: mass, weight: 900, piece: "pièce", season: [1, 2, 3, 10, 11, 12], aliases: ["chou frisé", "choux verts", "chou"] }
   - { name: "Chou rouge", unit: mass, weight: 900, piece: "pièce", season: [1, 2, 9, 10, 11, 12], aliases: ["choux rouges"] }
@@ -195,6 +198,8 @@ boucherie_viande:
   - { name: "Faux-filet", unit: mass, weight: 180, piece: "pièce", aliases: ["faux filet", "contre-filet", "contre filet"] }
   - { name: "Bavette", unit: mass, weight: 180, piece: "pièce", aliases: ["bavette d'aloyau", "onglet", "hampe"] }
   - { name: "Rumsteck", unit: mass, aliases: ["rumsteak", "romsteck"] }
+  - { name: "Aiguillette baronne", unit: mass, aliases: ["aiguillette de baronne"] }
+  - { name: "Bœuf à fondue", unit: mass, aliases: ["boeuf à fondue", "pièce à fondue", "viande à fondue", "bœuf pour fondue", "boeuf pour fondue"] }
   - { name: "Côte de bœuf", unit: mass, weight: 1000, piece: "côte", aliases: ["côtes de bœuf", "cote de boeuf", "côte de boeuf"] }
   - { name: "Rôti de bœuf", unit: mass, weight: 1000, piece: "rôti", aliases: ["roti de boeuf", "rôti de boeuf", "rosbif"] }
   - { name: "Bourguignon", unit: mass, aliases: ["bœuf à mijoter", "boeuf à mijoter", "paleron", "gîte", "macreuse", "bœuf bourguignon", "bœuf à braiser", "boeuf à braiser", "paleron de bœuf", "paleron de boeuf", "gîte de bœuf", "gîte de boeuf"] }
@@ -368,6 +373,8 @@ boulangerie_patisserie:
   - { name: "Pain de mie", unit: count, weight: 25, piece: "tranche", aliases: ["tranche de pain de mie", "tranches de pain de mie"] }
   - { name: "Pain à burger", unit: count, weight: 75, piece: "pièce", aliases: ["buns", "pain hamburger", "bun"] }
   - { name: "Pain pita", unit: count, weight: 70, piece: "pièce", aliases: ["pita", "pitas", "pain libanais"] }
+  - { name: "Muffin anglais", unit: count, weight: 60, piece: "pièce", aliases: ["muffins anglais", "english muffin", "pain muffin", "pains muffins"] }
+  - { name: "Pain polaire", unit: count, weight: 40, piece: "pièce", aliases: ["pains polaires", "pain scandinave", "pain suédois", "polarbröd"] }
   - { name: "Naan", unit: count, weight: 90, piece: "pièce", aliases: ["naans"] }
   - { name: "Croissant", unit: count, weight: 60, piece: "pièce", aliases: ["croissants"] }
   - { name: "Pain au chocolat", unit: count, weight: 70, piece: "pièce", aliases: ["pains au chocolat", "chocolatine", "chocolatines"] }
@@ -432,6 +439,7 @@ produits_frais_libre_service:
   - { name: "Guacamole", unit: mass, weight: 150, piece: "pot", aliases: [] }
   - { name: "Tzatziki", unit: mass, weight: 150, piece: "pot", aliases: [] }
   - { name: "Taboulé", unit: mass, weight: 250, piece: "barquette", aliases: [] }
+  - { name: "Gaspacho", unit: volume, aliases: ["gazpacho"] }
   - { name: "Pesto", unit: mass, weight: 120, piece: "pot", aliases: ["pesto vert", "pesto au basilic"] }
 
 glaces_desserts_glaces:
@@ -463,6 +471,10 @@ fruits_surgeles:
   - { name: "Myrtilles surgelées", unit: mass, aliases: [] }
   - { name: "Fraises surgelées", unit: mass, aliases: [] }
   - { name: "Mangue surgelée", unit: mass, aliases: ["morceaux de mangue surgelés"] }
+  - { name: "Abricots surgelés", unit: mass, aliases: ["abricot surgelé", "oreillons d'abricot surgelés"] }
+  - { name: "Mirabelles surgelées", unit: mass, aliases: ["mirabelle surgelée"] }
+  - { name: "Rhubarbe surgelée", unit: mass, aliases: ["rhubarbe surgelée en tronçons"] }
+  - { name: "Marrons surgelés", unit: mass, aliases: ["marron surgelé", "châtaignes surgelées"] }
   - { name: "Purée de fruits surgelée", unit: mass, aliases: ["coulis de fruits surgelé"] }
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -495,6 +507,7 @@ epicerie_salee:
   - { name: "Macaroni", unit: mass, aliases: ["macaronis", "coquillettes"] }
   - { name: "Orzo", unit: mass, aliases: ["risoni", "pâtes orzo", "langue d'oiseau"] }
   - { name: "Lasagnes", unit: mass, weight: 15, aliases: ["feuilles de lasagne", "plaques de lasagne"] }
+  - { name: "Cannelloni", unit: mass, weight: 11, aliases: ["cannellonis", "tubes de cannelloni"] }
   # Densité renseignée sur tous les riz : une recette qui dose « 1 verre de riz »
   # doit se convertir quelle que soit la variété choisie.
   - { name: "Riz", unit: mass, density: 0.85, aliases: ["riz long"] }
@@ -539,6 +552,8 @@ epicerie_salee:
   - { name: "Huile de sésame", unit: volume, density: 0.92, aliases: [] }
   - { name: "Huile d'arachide", unit: volume, density: 0.92, aliases: [] }
   - { name: "Huile de noix", unit: volume, density: 0.92, aliases: [] }
+  - { name: "Huile de noisette", unit: volume, density: 0.92, aliases: [] }
+  - { name: "Huile de pépins de raisin", unit: volume, density: 0.92, aliases: ["huile de pépin de raisin"] }
   - { name: "Vinaigre", unit: volume, density: 1.01, aliases: ["vinaigre de vin", "vinaigre blanc"] }
   - { name: "Vinaigre balsamique", unit: volume, density: 1.13, aliases: ["balsamique"] }
   - { name: "Vinaigre de cidre", unit: volume, density: 1.01, aliases: [] }
@@ -591,6 +606,7 @@ epicerie_salee:
   - { name: "Curry", unit: spoon, density: 0.45, aliases: ["poudre de curry"] }
   - { name: "Garam masala", unit: spoon, density: 0.4, aliases: ["garam massala"] }
   - { name: "Ras el hanout", unit: spoon, density: 0.4, aliases: ["ras-el-hanout"] }
+  - { name: "Épices à couscous", unit: spoon, density: 0.4, aliases: ["épice à couscous", "mélange pour couscous"] }
   - { name: "Cumin", unit: spoon, density: 0.45, aliases: ["cumin moulu", "cumin en poudre", "cumin en grains"] }
   - { name: "Curcuma", unit: spoon, density: 0.55, aliases: [] }
   - { name: "Piment", unit: spoon, density: 0.45, aliases: ["poudre de piment", "piment en poudre", "piment moulu", "piment de cayenne", "chili en poudre"] }
@@ -764,8 +780,11 @@ produits_monde:
   - { name: "Vermicelles de soja", unit: mass, aliases: ["vermicelles transparents", "vermicelles chinois", "nouilles de haricot mungo"] }
   - { name: "Mini-épis de maïs", unit: mass, aliases: ["mini épis de maïs", "épis de maïs miniatures"] }
   - { name: "Pâte de tamarin", unit: spoon, density: 1.2, aliases: ["tamarin", "purée de tamarin"] }
+  - { name: "Sirop de grenade", unit: spoon, density: 1.3, aliases: ["mélasse de grenade"] }
   - { name: "Vin de Shaoxing", unit: volume, density: 0.99, aliases: ["shaoxing", "vin de riz chinois"] }
   - { name: "Riz gluant", unit: mass, density: 0.87, aliases: ["riz collant"] }
+  - { name: "Farine de riz gluant", unit: mass, density: 0.6, aliases: ["farine de riz glutineux", "glutinous rice flour"] }
+  - { name: "Oignons frits", unit: mass, aliases: ["oignon frit", "oignons croustillants", "oignons frits croustillants"] }
   # Deux produits que le même mot désigne : la galette soufflée qu'on tartine au
   # goûter, et le disque de papier de riz qu'on trempe pour les rouleaux de
   # printemps. Les confondre faisait acheter l'un pour l'autre.
