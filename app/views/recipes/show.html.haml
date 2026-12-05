@@ -89,6 +89,14 @@
           .rs-step-number= index + 1
           .rs-step-text= step.strip
 
+    -# Astuces et variantes : texte libre, rendu paragraphe par paragraphe. Le
+    -# texte est échappé avant la mise en forme : simple_format, seul, laisserait
+    -# passer les balises qu'il juge inoffensives.
+    - if @recipe.tips.present?
+      .rs-section.rs-section--tips
+        .rs-section-title ASTUCES ET VARIANTES
+        .rs-tips= simple_format(h(@recipe.tips))
+
     -# Zone 3 — Section Avis
     .rs-section.rs-section--reviews
       .rs-section-title AVIS

@@ -39,12 +39,13 @@ Avant de dire qu'une tâche est terminée, vérifier systématiquement :
 
 ## Les moments du repas (UC7)
 
-Le vocabulaire des moments (`breakfast`, `lunch`, `snack`, `apero`, `dinner`) est
-porté par le concern `MealTypes` et **par lui seul** :
+Le vocabulaire des moments (`breakfast`, `lunch`, `snack`, `apero`, `dinner`,
+puis `starter` et `dessert`) est porté par le concern `MealTypes` et **par lui seul** :
 
-- `MealTypes::MEAL_TYPES` est la liste ordonnée **comme la journée se déroule** —
-  c'est cet ordre qui pilote tous les affichages (chips, steppers, sections). Ne
-  jamais réordonner ni redériver cette liste ailleurs.
+- `MealTypes::MEAL_TYPES` est la liste ordonnée : d'abord les cinq moments **comme
+  la journée se déroule**, puis les services d'un repas (entrée, dessert) dans
+  l'ordre du service — c'est cet ordre qui pilote tous les affichages (chips,
+  steppers, sections). Ne jamais réordonner ni redériver cette liste ailleurs.
 - Les libellés passent **toujours** par `MealTypes.label` (singulier),
   `.plural_label` (titres de section, steppers), `.short_label(type, count)`
   (barre de résumé) et `.inline_label(type, count)` (au fil d'une phrase). Aucun

@@ -223,6 +223,11 @@
         = f.text_area :instructions, class: "form-textarea", rows: 10, placeholder: "Faire bouillir l'eau...\nAjouter les pâtes...\n..."
         = field_errors(recipe, :instructions)
 
+      .form-group
+        = f.label :tips, "Astuces et variantes", class: "form-label"
+        = f.text_area :tips, class: "form-textarea", rows: 5,
+                      placeholder: "Se congèle très bien...\nVariante : remplacer le chèvre par de la feta..."
+
     -# Section : Tags — en fin de formulaire, après la recette elle-même : ce
     -# sont des étiquettes de classement, pas des données de la préparation.
     .rf-section

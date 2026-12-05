@@ -243,7 +243,7 @@ class RecipesController < ApplicationController
   # Accepte les nested attributes pour preparations (ingrédients avec quantités)
   def recipe_params
     params.require(:recipe).permit(
-      :name, :description, :instructions,
+      :name, :description, :instructions, :tips,
       :default_servings, :prep_time_minutes, :cook_time_minutes,
       :difficulty, :price, :diet, :appliance, :source_url, :photo,
       tag_ids: [], meal_types: [],

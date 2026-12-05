@@ -26,8 +26,11 @@ TAGS_BY_TYPE = {
   # pas un moment (« salade » a quitté MealTypes le 05/09/2026 pour cette liste).
   # « tarte » vaut pour la quiche : un tag par forme, pas un par recette — et une
   # recherche « quiche » retombe de toute façon sur le nom de la recette.
+  # Les formes sucrées, boulangères et les boissons sont arrivées avec l'import
+  # des recettes FamilyWall (05/12/2026), qui en comptait des dizaines.
   type_de_plat:       [ "salade", "soupe", "tarte", "gratin", "sandwich",
-                        "plat mijoté", "grillade" ],
+                        "plat mijoté", "grillade", "pâtes", "pizza", "cake",
+                        "biscuits", "pain et viennoiserie", "compote", "cocktail" ],
   # Deux critères précis, et non un « healthy » fourre-tout (supprimé le
   # 05/09/2026) qui mélangeait les deux :
   # - léger     : peu calorique, facile à digérer ;
@@ -37,7 +40,10 @@ TAGS_BY_TYPE = {
   cuisine_monde:      [ "française", "italienne", "espagnole", "grecque", "marocaine",
                         "libanaise", "indienne", "chinoise", "japonaise", "thaïlandaise",
                         "coréenne", "vietnamienne", "mexicaine", "américaine" ],
-  methode_cuisson:    [ "four", "poêle", "vapeur", "barbecue", "sans cuisson" ],
+  methode_cuisson:    [ "four", "poêle", "wok", "vapeur", "barbecue", "sans cuisson" ],
+  # Ce qui ne tient dans aucune autre rubrique mais se cherche : l'occasion
+  # (fêtes, pique-nique) et l'organisation (se congèle, pour cuisiner d'avance).
+  autre:              [ "fêtes", "pique-nique", "se congèle" ],
   # La saison d'une recette n'est pas celle de ses ingrédients : le catalogue
   # sait déjà filtrer sur les mois de disponibilité (Ingredient#season_months),
   # mais rien ne dit qu'une soupe se mange en hiver et un gaspacho en été. C'est

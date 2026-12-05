@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_28_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -295,6 +295,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_28_100000) do
     t.string "source_type"
     t.string "source_url"
     t.integer "status", default: 1, null: false
+    t.text "tips"
     t.datetime "updated_at", null: false
     t.index "((COALESCE(prep_time_minutes, 0) + COALESCE(cook_time_minutes, 0)))", name: "index_recipes_on_total_time"
     t.index ["diet"], name: "index_recipes_on_diet"

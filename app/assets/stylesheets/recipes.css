@@ -1645,6 +1645,18 @@
   line-height: 1.6;
 }
 
+/* -- Astuces et variantes : même texte que les étapes, sans numérotation -- */
+
+.rs-section--tips {
+  margin-top: 36px;
+}
+
+.rs-tips {
+  font-size: var(--font-size-base);
+  color: var(--color-ink-3);
+  line-height: 1.6;
+}
+
 /* === Zone 4 — Section Avis === */
 
 .rs-section--reviews {

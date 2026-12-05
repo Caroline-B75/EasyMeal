@@ -11,22 +11,42 @@ module Recipes
   #
   # Vit à côté d'ExtractorService plutôt que dans le contrôleur : depuis que
   # l'extraction se joue dans un job, c'est lui qui construit le brouillon.
+  #
+  # Sert aussi l'import en masse de recettes déjà structurées
+  # (BulkDraftImporter) : mêmes données, même vocabulaire à respecter, mais pas
+  # de RecipeImport derrière — d'où les deux points d'entrée.
   class DraftBuilder
+    # Brouillon issu d'un import IA (lien ou photo).
     def self.call(import, data)
-      new(import, data).build
+      new(data, source_type: import.source_type, source_url: import.source_url,
+                source_photo: import.source_photo).build
     end
 
-    def initialize(import, data)
-      @import = import
-      @data   = data
+    # Brouillon issu d'un fichier de recettes : seul un lien d'origine en fait
+    # un import par lien ; sans lien, la recette n'a pas de source à montrer.
+    def self.from_file(data)
+      source_url = data["source_url"].presence
+      new(data, source_type: (source_url && "url"), source_url: source_url).build
+    end
+
+    def initialize(data, source_type:, source_url:, source_photo: nil)
+      @data         = data
+      @source_type  = source_type
+      @source_url   = source_url
+      @source_photo = source_photo
     end
 
     # @return [Recipe] brouillon NON sauvegardé — l'appelant décide quand écrire.
     def build
-      recipe = Recipe.new(
-        status:            :draft,
-        source_type:       @import.source_type,
-        source_url:        @import.source_url,
+      Recipe.new(status: :draft, source_type: @source_type, source_url: @source_url, **content_attributes)
+            .tap { |recipe| attach_source_photo(recipe) }
+    end
+
+    private
+
+    # Le contenu de la recette, tel que les données le décrivent.
+    def content_attributes
+      {
         ai_raw_data:       @data,
         name:              @data["name"].presence || Recipe::PLACEHOLDER_NAME,
         description:       @data["description"],
@@ -39,14 +59,10 @@ module Recipes
         meal_types:        known_meal_types(@data["meal_types"]),
         tags:              catalog_tags(@data["tags"]),
         appliance:         @data["appliance"],
-        instructions:      @data["instructions"]
-      )
-
-      attach_source_photo(recipe)
-      recipe
+        instructions:      @data["instructions"],
+        tips:              @data["tips"]
+      }
     end
-
-    private
 
     # La page photographiée reste attachée au brouillon comme pièce de référence
     # pour la validation (jamais comme photo du plat).
@@ -56,9 +72,9 @@ module Recipes
     # que momentané — ImportJob détache l'import dès le brouillon écrit, ce qui
     # laisse le brouillon seul propriétaire du fichier.
     def attach_source_photo(recipe)
-      return unless @import.source_photo.attached?
+      return unless @source_photo&.attached?
 
-      recipe.source_photo.attach(@import.source_photo.blob)
+      recipe.source_photo.attach(@source_photo.blob)
     end
 
     # Retourne la valeur uniquement si elle appartient à l'enum, nil sinon.
