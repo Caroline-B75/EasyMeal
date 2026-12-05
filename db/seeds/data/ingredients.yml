@@ -84,6 +84,7 @@ fruits_legumes:
   - { name: "Haricots verts", unit: mass, season: [6, 7, 8, 9], aliases: ["haricot vert"] }
   - { name: "Haricot beurre", unit: mass, season: [6, 7, 8, 9], aliases: ["haricots beurre"] }
   - { name: "Haricots plats", unit: mass, season: [6, 7, 8, 9], aliases: ["haricots coco plats", "haricot plat", "haricots d'espagne"] }
+  - { name: "Haricots coco", unit: mass, season: [7, 8, 9, 10], aliases: ["cocos de paimpol", "coco de paimpol", "haricots cocos", "cocos"] }
   - { name: "Petits pois", unit: mass, season: [4, 5, 6], aliases: ["petit pois", "pois"] }
   - { name: "Fève", unit: mass, season: [4, 5, 6], aliases: ["fèves"] }
   - { name: "Pois gourmands", unit: mass, season: [5, 6, 7], aliases: ["pois gourmand", "pois mange-tout", "mange-tout"] }
@@ -130,6 +131,7 @@ fruits_legumes:
   - { name: "Poire", unit: count, weight: 150, season: [1, 8, 9, 10, 11, 12], aliases: ["poires"] }
   - { name: "Banane", unit: count, weight: 120, season: [], aliases: ["bananes"] }
   - { name: "Orange", unit: count, weight: 200, season: [12, 1, 2, 3], aliases: ["oranges"] }
+  - { name: "Orange sanguine", unit: count, weight: 200, season: [1, 2, 3], aliases: ["oranges sanguines"] }
   - { name: "Clémentine", unit: count, weight: 70, season: [11, 12, 1], aliases: ["clémentines", "mandarine", "mandarines"] }
   - { name: "Citron", unit: count, weight: 100, season: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], aliases: ["citrons", "citron jaune"] }
   - { name: "Citron vert", unit: count, weight: 70, season: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], aliases: ["citrons verts", "lime", "limes"] }
@@ -200,6 +202,7 @@ boucherie_viande:
   - { name: "Rumsteck", unit: mass, aliases: ["rumsteak", "romsteck"] }
   - { name: "Aiguillette baronne", unit: mass, aliases: ["aiguillette de baronne"] }
   - { name: "Bœuf à fondue", unit: mass, aliases: ["boeuf à fondue", "pièce à fondue", "viande à fondue", "bœuf pour fondue", "boeuf pour fondue"] }
+  - { name: "Bœuf à braiser", unit: mass, aliases: ["boeuf à braiser", "paleron", "gîte de bœuf", "macreuse", "bœuf bourguignon", "boeuf bourguignon"] }
   - { name: "Côte de bœuf", unit: mass, weight: 1000, piece: "côte", aliases: ["côtes de bœuf", "cote de boeuf", "côte de boeuf"] }
   - { name: "Rôti de bœuf", unit: mass, weight: 1000, piece: "rôti", aliases: ["roti de boeuf", "rôti de boeuf", "rosbif"] }
   - { name: "Bourguignon", unit: mass, aliases: ["bœuf à mijoter", "boeuf à mijoter", "paleron", "gîte", "macreuse", "bœuf bourguignon", "bœuf à braiser", "boeuf à braiser", "paleron de bœuf", "paleron de boeuf", "gîte de bœuf", "gîte de boeuf"] }
@@ -212,7 +215,8 @@ boucherie_viande:
   - { name: "Escalope de veau", unit: mass, weight: 150, piece: "escalope", aliases: ["escalopes de veau"] }
   - { name: "Côte de veau", unit: mass, weight: 250, piece: "côte", aliases: ["côtes de veau", "cote de veau"] }
   - { name: "Rôti de veau", unit: mass, weight: 1000, piece: "rôti", aliases: ["roti de veau"] }
-  - { name: "Sauté de veau", unit: mass, aliases: ["blanquette de veau", "épaule de veau", "tendron de veau", "veau à mijoter"] }
+  - { name: "Sauté de veau", unit: mass, aliases: ["blanquette de veau", "tendron de veau", "veau à mijoter"] }
+  - { name: "Épaule de veau", unit: mass, aliases: [] }
   - { name: "Osso buco", unit: mass, weight: 250, piece: "tranche", aliases: ["osso bucco", "jarret de veau"] }
   - { name: "Veau haché", unit: mass, aliases: ["haché de veau", "viande hachée de veau"] }
   # --- Agneau ---
@@ -361,7 +365,8 @@ fromagerie_coupe:
   - { name: "Tomme", unit: mass, aliases: ["tomme de savoie"] }
   - { name: "Raclette", unit: mass, aliases: ["fromage à raclette", "tranches de raclette"] }
   - { name: "Cheddar", unit: mass, aliases: ["cheddar râpé"] }
-  - { name: "Gouda", unit: mass, aliases: ["mimolette", "edam"] }
+  - { name: "Gouda", unit: mass, aliases: ["edam"] }
+  - { name: "Mimolette", unit: mass, aliases: ["mimolette vieille"] }
 
 # ─────────────────────────────────────────────────────────────────────────────
 boulangerie_patisserie:
@@ -441,6 +446,7 @@ produits_frais_libre_service:
   - { name: "Taboulé", unit: mass, weight: 250, piece: "barquette", aliases: [] }
   - { name: "Gaspacho", unit: volume, aliases: ["gazpacho"] }
   - { name: "Pesto", unit: mass, weight: 120, piece: "pot", aliases: ["pesto vert", "pesto au basilic"] }
+  - { name: "Pesto de pistache", unit: mass, weight: 90, piece: "pot", aliases: ["pesto à la pistache", "pesto pistache"] }
 
 glaces_desserts_glaces:
   - { name: "Glace vanille", unit: volume, volume: 500, piece: "bac", aliases: ["crème glacée vanille"] }
@@ -518,6 +524,7 @@ epicerie_salee:
   - { name: "Quinoa", unit: mass, density: 0.75, aliases: [] }
   - { name: "Boulgour", unit: mass, density: 0.8, aliases: ["boulghour", "boulgour concassé", "blé concassé"] }
   - { name: "Couscous", unit: mass, density: 0.7, aliases: ["graine de couscous", "semoule de couscous"] }
+  - { name: "Couscous perlé", unit: mass, density: 0.8, aliases: ["ptitim", "couscous israélien", "perles de blé"] }
   - { name: "Semoule fine", unit: mass, density: 0.8, aliases: ["semoule", "semoule de blé fine"] }
   - { name: "Polenta", unit: mass, density: 0.7, aliases: ["semoule de maïs"] }
   - { name: "Épeautre", unit: mass, density: 0.8, aliases: ["petit épeautre"] }
@@ -529,7 +536,7 @@ epicerie_salee:
   - { name: "Pois chiches", unit: mass, density: 0.8, aliases: ["pois chiche"] }
   - { name: "Pois cassés", unit: mass, density: 0.8, aliases: ["pois cassé"] }
   - { name: "Haricots rouges", unit: mass, density: 0.8, aliases: ["haricot rouge"] }
-  - { name: "Haricots blancs", unit: mass, density: 0.8, aliases: ["haricot blanc", "haricots coco"] }
+  - { name: "Haricots blancs", unit: mass, density: 0.8, aliases: ["haricot blanc"] }
   - { name: "Haricots noirs", unit: mass, density: 0.8, aliases: ["haricot noir"] }
   - { name: "Flageolets", unit: mass, density: 0.8, aliases: ["flageolet"] }
   - { name: "Protéines de soja texturées", unit: mass, aliases: ["pst", "soja texturé"] }
@@ -554,6 +561,7 @@ epicerie_salee:
   - { name: "Huile de noix", unit: volume, density: 0.92, aliases: [] }
   - { name: "Huile de noisette", unit: volume, density: 0.92, aliases: [] }
   - { name: "Huile de pépins de raisin", unit: volume, density: 0.92, aliases: ["huile de pépin de raisin"] }
+  - { name: "Huile d'argan", unit: volume, density: 0.92, aliases: [] }
   - { name: "Vinaigre", unit: volume, density: 1.01, aliases: ["vinaigre de vin", "vinaigre blanc"] }
   - { name: "Vinaigre balsamique", unit: volume, density: 1.13, aliases: ["balsamique"] }
   - { name: "Vinaigre de cidre", unit: volume, density: 1.01, aliases: [] }
@@ -573,6 +581,10 @@ epicerie_salee:
   - { name: "Câpres", unit: mass, aliases: ["câpre", "capres"] }
   - { name: "Citron confit", unit: count, weight: 60, piece: "pièce", aliases: ["citrons confits", "citron confit au sel"] }
   - { name: "Champignons séchés", unit: mass, aliases: ["cèpes séchés", "morilles séchées", "champignons déshydratés"] }
+  - { name: "Champignons noirs séchés", unit: mass, aliases: ["champignons noirs", "champignons noirs chinois", "shiitakés séchés", "shiitake séchés"] }
+  - { name: "Champignons en conserve", unit: mass, weight: 230, piece: "boîte", aliases: ["champignons de paris en boîte", "champignons en boîte", "champignons émincés en boîte"] }
+  - { name: "Poivrons grillés", unit: mass, weight: 280, piece: "bocal", aliases: ["poivrons grillés en bocal", "poivrons confits", "poivrons rouges grillés"] }
+  - { name: "Crème de truffe", unit: spoon, density: 1, aliases: ["brisures de truffe", "sauce truffée"] }
   # --- Condiments et sauces ---
   # Densités renseignées pour que « 30 g de moutarde » se convertisse en
   # cuillères : sans elle, l'import IA ne sait pas franchir l'écart et signale
@@ -635,6 +647,7 @@ epicerie_salee:
   - { name: "Cannelle", unit: spoon, density: 0.45, aliases: ["cannelle en poudre", "bâton de cannelle"] }
   # --- Graines ---
   - { name: "Graines d'anis", unit: spoon, density: 0.4, aliases: ["anis vert", "graines d'anis vert"] }
+  - { name: "Graines de fenouil", unit: spoon, density: 0.4, aliases: ["graine de fenouil"] }
   - { name: "Graines de sésame", unit: spoon, density: 0.6, aliases: ["sésame"] }
   - { name: "Graines de courge", unit: mass, density: 0.55, aliases: [] }
   - { name: "Graines de tournesol", unit: mass, density: 0.55, aliases: [] }
@@ -649,6 +662,7 @@ epicerie_salee:
   - { name: "Bouillon de bœuf", unit: volume, aliases: ["bouillon de boeuf"] }
   - { name: "Cube de bouillon", unit: count, weight: 10, aliases: ["cubes de bouillon", "bouillon cube", "cube de bouillon de volaille", "cube de bouillon de légumes", "tablette de bouillon"] }
   - { name: "Fond de veau", unit: volume, aliases: ["fond de veau déshydraté"] }
+  - { name: "Fond de volaille", unit: volume, aliases: ["fond blanc de volaille", "fond de volaille déshydraté"] }
   - { name: "Fumet de poisson", unit: volume, aliases: ["bouillon de poisson"] }
   - { name: "Levure maltée", unit: spoon, density: 0.25, aliases: ["levure nutritionnelle", "levure de bière"] }
 
@@ -727,10 +741,12 @@ boissons:
   - { name: "Vin blanc", unit: volume, density: 0.99, aliases: ["vin blanc sec"] }
   - { name: "Vin rouge", unit: volume, density: 0.99, aliases: [] }
   - { name: "Vin rosé", unit: volume, density: 0.99, aliases: ["rosé"] }
-  - { name: "Champagne", unit: volume, density: 0.99, aliases: ["crémant", "vin pétillant", "prosecco"] }
+  - { name: "Champagne", unit: volume, density: 0.99, aliases: ["crémant", "vin pétillant"] }
+  - { name: "Prosecco", unit: volume, density: 0.99, aliases: [] }
   - { name: "Vermouth", unit: volume, density: 0.99, aliases: ["martini", "noilly prat"] }
   - { name: "Porto", unit: volume, density: 1, aliases: [] }
-  - { name: "Cognac", unit: volume, density: 0.95, aliases: ["armagnac", "calvados"] }
+  - { name: "Cognac", unit: volume, density: 0.95, aliases: ["armagnac"] }
+  - { name: "Calvados", unit: volume, density: 0.95, aliases: ["liqueur de calvados"] }
   - { name: "Kirsch", unit: volume, density: 0.95, aliases: [] }
   - { name: "Liqueur d'orange", unit: volume, density: 1.04, aliases: ["grand marnier", "cointreau", "triple sec"] }
   - { name: "Bière", unit: volume, volume: 330, piece: "bouteille", density: 1.01, aliases: ["bière blonde"] }
